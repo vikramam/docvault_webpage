@@ -509,6 +509,59 @@
       .floating-dock { display: none; }
       footer { flex-direction: row; justify-content: space-between; }
     }
+
+    /* Upcoming Features — Family Circles */
+    .soon-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(50, 106, 253, 0.16); color: #60a5fa; border: 1px solid rgba(50, 106, 253, 0.35);
+      margin-bottom: 10px;
+    }
+    .uc-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px; margin-bottom: 14px;
+    }
+    .uc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .uc-step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .uc-num {
+      width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
+      background: #326AFD; color: #fff; font-size: 0.78rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .uc-step h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+    .uc-step p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+    .uc-diagram {
+      background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .uc-admins { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .uc-admin-box {
+      border-radius: 14px; padding: 11px 12px; display: flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(96, 165, 250, 0.35); background: rgba(37, 99, 235, 0.14);
+    }
+    .uc-admin-box.co { border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.12); }
+    .uc-av {
+      width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: #fff;
+    }
+    .uc-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+    .uc-member {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
+    }
+    .uc-member .uc-av { width: 26px; height: 26px; font-size: 0.68rem; margin: 0 auto 5px; }
+    .uc-member span { font-size: 0.75rem; font-weight: 700; display: block; }
+    .uc-scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .uc-scen {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 15px;
+    }
+    .uc-scen h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+    .uc-scen p { font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
   </style>
 </head>
 <body>
@@ -697,6 +750,94 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Features: Family Circles -->
+    <section class="block" id="upcoming">
+      <span class="soon-pill">Coming Soon · Upcoming Feature</span>
+      <h2 class="sec-title"><span class="light">Family </span><span class="bold">Circles</span></h2>
+      <p class="sec-sub">Share only the IDs you want — with only the people you choose. 100% private by default, stored only in your own Google Drive, and ready offline anytime.</p>
+
+      <div class="uc-steps">
+        <div class="uc-step">
+          <div class="uc-num">1</div>
+          <div>
+            <h4>Create Circle &amp; Show QR</h4>
+            <p>Start a Circle (like "Home" or "Trip") and show your invite QR.</p>
+          </div>
+        </div>
+        <div class="uc-step">
+          <div class="uc-num">2</div>
+          <div>
+            <h4>Family Scans QR</h4>
+            <p>Members scan once &amp; tap Google Sign-In. Works offline afterwards.</p>
+          </div>
+        </div>
+        <div class="uc-step">
+          <div class="uc-num">3</div>
+          <div>
+            <h4>Tick IDs to Share</h4>
+            <p>Check only the IDs you want to share. Uncheck anytime to hide.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:0.98rem;">👨‍👩‍👧‍👦 Family Circle (e.g., 10 Members · 2 Admins)</strong>
+          <span style="font-size:0.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;">Offline Ready</span>
+        </div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.5;margin-bottom:12px;">
+          <strong>Everybody in the Circle can see everybody's shared IDs</strong> (once approved), while unchecked personal IDs like Debit/Credit Cards &amp; Bank Accounts stay 100% private. Make a trusted member (like your Spouse) a <strong>Co-Admin</strong> so both of you can invite members and approve cards.
+        </p>
+
+        <div class="uc-diagram">
+          <div class="uc-admins">
+            <div class="uc-admin-box">
+              <div class="uc-av" style="background:#6366f1;">A1</div>
+              <div>
+                <div style="font-size:0.84rem;font-weight:700;">You <span style="font-size:0.72rem;color:#93c5fd;">(Owner · Admin 1)</span></div>
+                <div style="font-size:0.74rem;color:var(--muted);">Owns Drive folder · Invites · Approves</div>
+              </div>
+            </div>
+            <div class="uc-admin-box co">
+              <div class="uc-av" style="background:#3b82f6;">A2</div>
+              <div>
+                <div style="font-size:0.84rem;font-weight:700;">Wife <span style="font-size:0.72rem;color:#6ee7b7;">(Co-Admin 2)</span></div>
+                <div style="font-size:0.74rem;color:var(--muted);">Invites members 3–10 · Approves · Visibility</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:0.74rem;font-weight:700;color:#60a5fa;">
+            ⬇ Everybody sees everybody's shared IDs in this Circle ⬇
+          </div>
+          <div class="uc-members">
+            <div class="uc-member"><div class="uc-av" style="background:#10b981;">M3</div><span>Mom</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#f59e0b;">M4</div><span>Dad</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#ec4899;">M5</div><span>Brother</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#8b5cf6;">M6</div><span>Sister</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#06b6d4;">M7</div><span>Uncle</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#ef4444;">M8</div><span>Aunt</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#14b8a6;">M9</div><span>Kid 1</span></div>
+            <div class="uc-member"><div class="uc-av" style="background:#64748b;">M10</div><span>Kid 2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="uc-scenarios">
+        <div class="uc-scen">
+          <h4>✈️ Airport &amp; Hotel Check-In</h4>
+          <p>Share Passports &amp; Aadhaar in your Home Circle so everyone has them offline — while Cards &amp; Bank Accounts stay invisible.</p>
+        </div>
+        <div class="uc-scen">
+          <h4>🚗 Separate Circle for Brother</h4>
+          <p>Create a separate Circle to share only your Car RC with your Brother. Separate Circles never see each other's IDs.</p>
+        </div>
+        <div class="uc-scen">
+          <h4>🔔 Approval &amp; Instant Hide</h4>
+          <p>Get notified when a member adds a card to approve it first, and uncheck any ID anytime to remove it from the Circle.</p>
         </div>
       </div>
     </section>

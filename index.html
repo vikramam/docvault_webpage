@@ -562,6 +562,50 @@
     }
     .uc-scen h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
     .uc-scen p { font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
+
+    /* Collapsible Previous Versions & Changelogs */
+    details.prev-accordion {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+    }
+    details.prev-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    details.prev-accordion > summary::-webkit-details-marker { display: none; }
+    details.prev-accordion > summary .chev {
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    details.prev-accordion[open] > summary .chev { transform: rotate(180deg); }
+    .prev-list { padding-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+    details.changelog-toggle { margin-top: 10px; }
+    details.changelog-toggle > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #60a5fa;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(50, 106, 253, 0.12);
+    }
+    details.changelog-toggle > summary::-webkit-details-marker { display: none; }
+    details.changelog-toggle[open] > summary { margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -1016,15 +1060,31 @@
                   ⬇ Download APK
                 </a>
               </div>
-              <div class="changelog">${cleanChangelog(rel.body)}</div>
+              ${
+                isLatest
+                  ? `<div class="changelog">${cleanChangelog(rel.body)}</div>`
+                  : `<details class="changelog-toggle">
+                      <summary>View changelog ▾</summary>
+                      <div class="changelog">${cleanChangelog(rel.body)}</div>
+                    </details>`
+              }
             </div>
           `;
         };
 
         let html = renderCard(latest, true);
         if (previous.length > 0) {
-          html += `<div class="prev-label">Previous Versions</div>`;
-          html += previous.map((r) => renderCard(r, false)).join("");
+          html += `
+            <details class="prev-accordion">
+              <summary>
+                <span>Previous Versions (${previous.length})</span>
+                <span class="chev">▾</span>
+              </summary>
+              <div class="prev-list">
+                ${previous.map((r) => renderCard(r, false)).join("")}
+              </div>
+            </details>
+          `;
         }
         container.innerHTML = html;
       } catch (err) {

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DocVault — Family Circle Visual Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    background: #06080d;
+    color: #f3f4f6;
+    padding: 24px 16px 56px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+  .hero {
+    background: linear-gradient(145deg, #15213b 0%, #0d121d 100%);
+    border: 1px solid rgba(59,130,246,0.28);
+    border-radius: 26px;
+    padding: 24px;
+    text-align: center;
+  }
+  .hero-pill {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+    background: rgba(59,130,246,0.18); color: #60a5fa; margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { font-size: 14px; color: #cbd5e1; margin-top: 8px; max-width: 560px; margin-inline: auto; line-height: 1.5; }
+
+  /* 3-Step Visual Bar */
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .step {
+    background: #111621; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
+    background: #326AFD; color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 14px; font-weight: 700; }
+  .step p { font-size: 12px; color: #9ca3af; margin-top: 4px; line-height: 1.4; }
+
+  /* Scenario Cards */
+  .section-title { font-size: 15px; font-weight: 800; color: #f9fafb; margin-top: 4px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .panel {
+    background: #111621; border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px; padding: 18px;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .panel-title { font-size: 15px; font-weight: 700; }
+  .tag {
+    font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: rgba(16,185,129,0.16); color: #34d399;
+  }
+  .tag.amber { background: rgba(245,158,11,0.16); color: #fbbf24; }
+
+  /* Visual Nodes */
+  .diagram {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #0b0e14; border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px; padding: 14px 12px;
+  }
+  .person {
+    flex: 1; background: #151b28; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 10px; text-align: center;
+  }
+  .av {
+    width: 34px; height: 34px; border-radius: 999px; margin: 0 auto 6px;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fff;
+  }
+  .p-name { font-size: 12.5px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 8px; }
+  .chip {
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+    background: rgba(16,185,129,0.18); color: #6ee7b7;
+  }
+  .chip.lock { background: rgba(255,255,255,0.06); color: #9ca3af; }
+  .arrow-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+  .arrow-pill {
+    font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+    background: rgba(50,106,253,0.18); color: #93c5fd;
+  }
+
+  .wall-note {
+    margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+    background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.22);
+    font-size: 12px; color: #fde68a; line-height: 1.45;
+  }
+
+  /* Golden Rule Footer */
+  .golden {
+    background: #111621; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px; padding: 16px 18px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  }
+  .g-item { display: flex; gap: 10px; align-items: flex-start; }
+  .g-ico { font-size: 18px; }
+  .g-item h4 { font-size: 13px; font-weight: 700; }
+  .g-item p { font-size: 11.5px; color: #9ca3af; margin-top: 2px; line-height: 1.4; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#f3f4f6;font-weight:700;font-size:14px;">
+        <img src="icon.png" alt="DocVault" style="width:28px;height:28px;border-radius:8px;" />
+        <span>DocVault<span style="opacity:.45;">.</span></span>
+      </a>
+      <a href="index.html" style="padding:8px 14px;border-radius:999px;background:#141923;border:1px solid rgba(255,255,255,0.12);color:#f3f4f6;text-decoration:none;font-size:12.5px;font-weight:700;">
+        ← Back to Download
+      </a>
+    </div>
+    <div class="hero">
+      <div class="hero-pill">DocVault Family Sync</div>
+      <h1>Your Vault Stays Private. Share Only What You Pick.</h1>
+      <p>Think of Circles like private family folders: nothing is ever shared automatically, and different circles cannot see each other.</p>
+    </div>
+
+    <!-- 3 Simple Steps -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Create Circle &amp; Show QR</h3>
+          <p>Tap <strong>Create Circle</strong> (e.g. "Home") and show the QR code.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Family Scans QR</h3>
+          <p>They scan once &amp; tap Google Sign-In. Works offline afterwards.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Check IDs to Share</h3>
+          <p>Tick only the IDs you want to share. Uncheck anytime to hide.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Showcase: Family Circle Feature (1 Circle, Up to 10 Members, 2 Admins) -->
+    <div class="panel" style="border-color:rgba(59,130,246,0.32);">
+      <div class="panel-head">
+        <span class="panel-title">👨‍👩‍👧‍👦 Family Circle Feature (e.g., 10 Members · 2 Admins)</span>
+        <span class="tag">Shared Group</span>
+      </div>
+      <p style="font-size:13px;color:#e2e8f0;line-height:1.5;margin-bottom:14px;">
+        <strong>Everyone in the Circle can see everybody's shared IDs</strong> (once approved), while unchecked personal IDs (like Cards &amp; Bank) stay private. Make a trusted member (like your Spouse) a <strong>Co-Admin</strong> so both of you can invite members and approve cards.
+      </p>
+
+      <div style="background:#0b0e14;border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px;">
+        <!-- Admins Row -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+          <div style="background:linear-gradient(145deg,#1b2d4f,#121a2d);border:1px solid rgba(96,165,250,0.4);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;">
+            <div class="av" style="background:#6366f1;margin:0;flex-shrink:0;">A1</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">You <span style="font-size:10px;color:#93c5fd;">(Owner · Admin 1)</span></div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Owns Drive folder · Invites · Approves · Resets</div>
+            </div>
+          </div>
+          <div style="background:linear-gradient(145deg,#1a3340,#101d24);border:1px solid rgba(52,211,153,0.4);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;">
+            <div class="av" style="background:#3b82f6;margin:0;flex-shrink:0;">A2</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">Wife <span style="font-size:10px;color:#6ee7b7;">(Co-Admin 2)</span></div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Invites members 3–10 · Approves · Controls visibility</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div style="text-align:center;font-size:11px;font-weight:700;color:#93c5fd;">
+          ⬇ Everybody sees everybody's shared IDs in this Circle (offline anytime) ⬇
+        </div>
+
+        <!-- 8 Members Grid -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;">
+          <div class="person" style="padding:8px;"><div class="av" style="background:#10b981;width:28px;height:28px;font-size:11px;">M3</div><div class="p-name" style="font-size:11.5px;">Mom</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#f59e0b;width:28px;height:28px;font-size:11px;">M4</div><div class="p-name" style="font-size:11.5px;">Dad</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#ec4899;width:28px;height:28px;font-size:11px;">M5</div><div class="p-name" style="font-size:11.5px;">Brother</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#8b5cf6;width:28px;height:28px;font-size:11px;">M6</div><div class="p-name" style="font-size:11.5px;">Sister</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#06b6d4;width:28px;height:28px;font-size:11px;">M7</div><div class="p-name" style="font-size:11.5px;">Uncle</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#ef4444;width:28px;height:28px;font-size:11px;">M8</div><div class="p-name" style="font-size:11.5px;">Aunt</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#14b8a6;width:28px;height:28px;font-size:11px;">M9</div><div class="p-name" style="font-size:11.5px;">Kid 1</div></div>
+          <div class="person" style="padding:8px;"><div class="av" style="background:#64748b;width:28px;height:28px;font-size:11px;">M10</div><div class="p-name" style="font-size:11.5px;">Kid 2</div></div>
+        </div>
+      </div>
+
+      <div class="wall-note" style="margin-top:12px;">
+        👑 <strong>Simple Group Rules:</strong> All 10 members can view &amp; use each other's shared IDs offline, while only <strong>Admin 1 &amp; Co-Admin 2</strong> can invite new people or approve cards.
+      </div>
+    </div>
+
+    <div class="section-title">How Privacy Works Across Separate Circles</div>
+
+    <div class="grid-2">
+      <!-- Circle 1 -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Circle 1: Home (You + Wife)</span>
+          <span class="tag">Private Group</span>
+        </div>
+        <div class="diagram">
+          <div class="person">
+            <div class="av" style="background:#6366f1;">V</div>
+            <div class="p-name">Vikram</div>
+            <div class="chips">
+              <span class="chip">✓ Aadhaar</span>
+              <span class="chip">✓ Passport</span>
+              <span class="chip lock">🔒 Cards</span>
+            </div>
+          </div>
+          <div class="arrow-col">
+            <span class="arrow-pill">⇄ Sync</span>
+            <span style="font-size:10px;color:#9ca3af;">Key 1</span>
+          </div>
+          <div class="person">
+            <div class="av" style="background:#3b82f6;">W</div>
+            <div class="p-name">Wife</div>
+            <div class="chips">
+              <span class="chip">✓ Aadhaar</span>
+              <span class="chip">✓ Passport</span>
+              <span class="chip lock">🔒 Bank</span>
+            </div>
+          </div>
+        </div>
+        <div class="wall-note">
+          🔒 <strong>Cards &amp; Bank Accounts</strong> stay unchecked, so they never leave your phone.
+        </div>
+      </div>
+
+      <!-- Circle 2 + 3 -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Circle 2: Brother (Isolated)</span>
+          <span class="tag amber">Separate Key</span>
+        </div>
+        <div class="diagram">
+          <div class="person">
+            <div class="av" style="background:#6366f1;">V</div>
+            <div class="p-name">Vikram</div>
+            <div class="chips">
+              <span class="chip">✓ Swift RC</span>
+              <span class="chip lock">🔒 Wife IDs</span>
+            </div>
+          </div>
+          <div class="arrow-col">
+            <span class="arrow-pill">⇄ Sync</span>
+            <span style="font-size:10px;color:#9ca3af;">Key 2</span>
+          </div>
+          <div class="person">
+            <div class="av" style="background:#10b981;">B</div>
+            <div class="p-name">Brother</div>
+            <div class="chips">
+              <span class="chip">✓ His DL</span>
+              <span class="chip lock">🔒 His Wife</span>
+            </div>
+          </div>
+        </div>
+        <div class="wall-note">
+          🧱 <strong>Strict Isolation:</strong> Brother sees only Swift RC (never Wife's IDs). Brother can make his own Circle 3 for his wife — you never see hers.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Real-World Scenarios</div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">✈️ Scenario 1: Airport / Hotel Check-In</span>
+          <span class="tag">Home Circle</span>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">
+          You and your Wife are checking into a hotel (even with weak network). She opens her DocVault and already has <strong>your Passport &amp; Aadhaar + hers</strong> ready offline — while your <strong>Credit Cards &amp; Bank Accounts</strong> remain invisible to everyone.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">🚗 Scenario 2: Brother Borrows Your Car</span>
+          <span class="tag amber">Brother Circle</span>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">
+          Your Brother needs your <strong>Swift Car RC</strong> on a drive. You share <em>only</em> the Swift RC in his Circle. If you renew insurance/RC later, it <strong>auto-updates on his phone</strong> — and he never sees your Wife's IDs.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">🔔 Scenario 3: Wife Renews Her Passport</span>
+          <span class="tag">Approval + Alert</span>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">
+          Wife scans her new Passport and checks <strong>Share with Home</strong>. You get a notification: <em>"Wife added Passport — Approve?"</em> You tap <strong>Approve</strong>, and it saves locally on your phone too.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">🔒 Scenario 4: Stop Sharing Anytime</span>
+          <span class="tag amber">Instant Hide</span>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">
+          Suppose you shared your PAN Card for a loan and don't want it shared anymore. Simply <strong>uncheck it</strong> in Manage Shared IDs — it gets removed from the Circle on the next sync.
+        </p>
+      </div>
+    </div>
+
+    <div class="golden">
+      <div class="g-item">
+        <span class="g-ico">✅</span>
+        <div>
+          <h4>Approve Before Sharing</h4>
+          <p>Get a notification when someone adds a card; approve before others see it.</p>
+        </div>
+      </div>
+      <div class="g-item">
+        <span class="g-ico">✈️</span>
+        <div>
+          <h4>Works Offline Anytime</h4>
+          <p>Once synced, all shared IDs stay encrypted locally on each phone.</p>
+        </div>
+      </div>
+      <div class="g-item">
+        <span class="g-ico">☁️</span>
+        <div>
+          <h4>Your Drive, Zero Servers</h4>
+          <p>Encrypted files live only in the Circle Owner's Google Drive.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

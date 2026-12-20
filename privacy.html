@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocVault — Privacy Policy &amp; Disclaimer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: #06080d;
+      color: #f3f4f6;
+      padding: 24px 16px 56px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #f3f4f6; font-weight: 700; font-size: 15px; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .back {
+      padding: 8px 14px; border-radius: 999px; background: #141923;
+      border: 1px solid rgba(255,255,255,0.12); color: #f3f4f6;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+    }
+    .card {
+      background: #111621; border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    h1 { font-size: 22px; font-weight: 800; }
+    h2 { font-size: 16px; font-weight: 700; color: #f9fafb; }
+    h3 { font-size: 13.5px; font-weight: 700; color: #e5e7eb; margin-bottom: 4px; }
+    p { font-size: 13px; color: #cbd5e1; line-height: 1.55; }
+    .item {
+      background: #0b0e14; border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px; padding: 13px 14px;
+    }
+    .foot { text-align: center; font-size: 12px; color: #6b7280; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html" class="brand"><img src="icon.png" alt="DocVault" /><span>DocVault<span style="opacity:.45">.</span></span></a>
+      <a href="index.html" class="back">← Back to Download</a>
+    </div>
+
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p>Effective Date: December 2026</p>
+      <div class="item">
+        <h3>1. 100% On-Device Storage</h3>
+        <p>All documents, scanned photos, and extracted fields are encrypted with AES-256 and stored locally on your device. DocVault operates no backend servers to collect, store, or view your IDs.</p>
+      </div>
+      <div class="item">
+        <h3>2. Camera &amp; Gallery Access</h3>
+        <p>Camera and photo library permissions are used strictly on-device for scanning IDs via offline OCR/QR. Photos are never uploaded to third-party AI or cloud services.</p>
+      </div>
+      <div class="item">
+        <h3>3. Google Drive Backup (Optional)</h3>
+        <p>If you choose to sign in with Google, DocVault only accesses its own encrypted backup files in your personal Google Drive when you explicitly back up or restore.</p>
+      </div>
+      <div class="item">
+        <h3>4. Zero Ads or Tracking</h3>
+        <p>DocVault contains no advertising SDKs, behavioral analytics, or data brokers.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Disclaimer &amp; Terms</h2>
+      <div class="item">
+        <h3>1. Not a Government App</h3>
+        <p>DocVault is an independent personal document wallet and is <strong>NOT affiliated with, endorsed by, or connected to UIDAI, Income Tax Department, Passport Seva, Parivahan, Election Commission of India, or any government authority</strong>. Carry official physical or DigiLocker-verified originals where legally required.</p>
+      </div>
+      <div class="item">
+        <h3>2. OCR &amp; Scanning Accuracy</h3>
+        <p>Auto-scanned fields (OCR, QR, MRZ) are extracted for convenience and may contain errors. You are responsible for verifying all saved details against your original documents.</p>
+      </div>
+      <div class="item">
+        <h3>3. PIN &amp; Data Recovery</h3>
+        <p>Because DocVault has no servers and never stores your PIN or encryption keys, forgotten PINs or uninstalled devices cannot be recovered by us unless you saved a Google Drive backup or <code>.docvault</code> file.</p>
+      </div>
+    </div>
+
+    <div class="foot">© 2026 DocVault (Vikram Mulgund). All rights reserved.</div>
+  </div>
+</body>
+</html>
